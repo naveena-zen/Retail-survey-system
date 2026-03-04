@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zentro Retail – Customer Survey</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1c1712;
+      --paper: #e2d5c3;
+      --cream: #d9cdb9;
+      --gold: #b8952a;
+      --gold-light: #d4ae4e;
+      --muted: #7a6e62;
+      --rule: #c8bfb0;
+      --white: #faf7f2;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--paper);
+      background-image: radial-gradient(ellipse at 30% 20%, #d6c9b3 0%, transparent 60%), radial-gradient(ellipse at 80% 80%, #cfc2ac 0%, transparent 55%);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 680px;
+      padding: 5rem 2rem 6rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── Header ─── */
+    .header {
+      text-align: center;
+      margin-bottom: 4rem;
+      animation: revealDown 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes revealDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .monogram {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      margin-bottom: 1.8rem;
+      position: relative;
+    }
+
+    .monogram::before, .monogram::after {
+      content: '';
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      border: 0.5px solid var(--rule);
+      border-radius: 50%;
+    }
+
+    .monogram::after { width: 72px; height: 72px; }
+
+    .monogram span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+    .brand-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .rule-short {
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #3d2e1a, transparent);
+    }
+
+    .brand-name {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #3d2e1a;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.6rem, 6vw, 3.8rem);
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    .subtitle {
+      margin-top: 0.9rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ─── Decorative rule ─── */
+    .ornamental-rule {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 3rem 0;
+      opacity: 0;
+      animation: fadeIn 0.8s 0.4s ease both;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .ornamental-rule::before,
+    .ornamental-rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--rule));
+    }
+
+    .ornamental-rule::after {
+      background: linear-gradient(90deg, var(--rule), transparent);
+    }
+
+    .ornamental-rule .diamond {
+      width: 5px;
+      height: 5px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* ─── Card / Form ─── */
+    .card {
+      background: #faf6ef;
+      border: 1px solid #c8bfb0;
+      box-shadow: 0 8px 40px rgba(100,80,40,0.14);
+      position: relative;
+      padding: 3.5rem 3.5rem 3rem;
+      animation: revealUp 1s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes revealUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Corner ornaments */
+    .card::before, .card::after,
+    .card .corner-br, .card .corner-bl {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--gold);
+      border-style: solid;
+    }
+
+    .card::before {
+      top: -1px; left: -1px;
+      border-width: 1.5px 0 0 1.5px;
+    }
+
+    .card::after {
+      top: -1px; right: -1px;
+      border-width: 1.5px 1.5px 0 0;
+    }
+
+    .card .corner-br {
+      bottom: -1px; right: -1px;
+      border-width: 0 1.5px 1.5px 0;
+    }
+
+    .card .corner-bl {
+      bottom: -1px; left: -1px;
+      border-width: 0 0 1.5px 1.5px;
+    }
+
+    @media (max-width: 520px) {
+      .card { padding: 2.5rem 1.8rem 2.2rem; }
+    }
+
+    /* ─── Form elements ─── */
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+    @media (max-width: 480px) { .row { grid-template-columns: 1fr; } }
+
+    .form-group { margin-bottom: 2rem; }
+
+    .form-group:last-of-type { margin-bottom: 0; }
+
+    label.field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+      transition: color 0.2s;
+    }
+
+    .form-group:focus-within label.field-label {
+      color: var(--gold);
+    }
+
+    label.field-label .req {
+      color: var(--gold);
+      margin-left: 3px;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    input[type="text"],
+input[type="email"],
+textarea,
+select {
+  width: 100%;
+  padding: 0.85rem 0;
+  border: none;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  font-family: 'Jost', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.3s;
+
+  appearance: none;          /* Standard property */
+  -webkit-appearance: none;  /* Safari/Chrome */
+  -moz-appearance: none;     /* Firefox (optional but good practice) */
+}
+
+    .input-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--gold);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .input-wrap:hover::after { width: 40%; }
+    .input-wrap:focus-within::after { width: 100%; }
+
+
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #c8c2b8;
+      font-weight: 300;
+    }
+
+    textarea {
+      resize: none;
+      min-height: 100px;
+      line-height: 1.8;
+      padding-top: 0.6rem;
+    }
+
+    /* ─── Stars ─── */
+    /* Left-aligned: normal flex direction, CSS trick via JS for fill */
+    .stars-group {
+      display: flex;
+      flex-direction: row;
+      gap: 6px;
+      padding: 0.4rem 0;
+    }
+
+    .stars-group input { display: none; }
+
+    .stars-group label {
+      font-size: 2rem;
+      cursor: pointer;
+      color: #ddd8ce;
+      transition: color 0.15s, transform 0.2s;
+      line-height: 1;
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 400;
+    }
+
+    .stars-group label:hover {
+      color: var(--gold-light);
+      transform: scale(1.2) rotate(-5deg);
+    }
+
+    .stars-group label.lit { color: var(--gold); }
+    .stars-group label.lit:hover { color: var(--gold-light); }
+
+    /* ─── Pills ─── */
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding: 0.2rem 0;
+    }
+
+    .pills input { display: none; }
+
+    .pills label {
+      padding: 0.5rem 1.3rem;
+      border: 1px solid var(--rule);
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pills label::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+    }
+
+    .pills label span { position: relative; z-index: 1; }
+
+    .pills label:hover {
+      border-color: var(--gold-light);
+      color: var(--ink);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(184,149,42,0.15);
+    }
+
+    .pills input:checked + label {
+      border-color: var(--gold);
+      color: var(--white);
+    }
+
+    .pills input:checked + label::before {
+      transform: scaleX(1);
+    }
+
+    /* ─── Divider ─── */
+    .form-divider {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin: 2rem 0;
+    }
+
+    .form-divider::before,
+    .form-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    .form-divider span {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #b8b0a6;
+    }
+
+    /* Card hover lift */
+    .card {
+      transition: box-shadow 0.4s ease, transform 0.4s ease;
+    }
+    .card:hover {
+      box-shadow: 0 12px 48px rgba(26,18,7,0.1);
+      transform: translateY(-2px);
+    }
+
+    /* ─── Button ─── */
+    .submit-wrap {
+      margin-top: 2.5rem;
+      text-align: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 1rem 3rem;
+      background: var(--ink);
+      color: var(--white);
+      border: 1px solid var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s, border-color 0.3s;
+      outline: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: translateX(-101%);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn:hover::before { transform: translateX(0); }
+    .btn:hover { border-color: var(--gold); color: var(--white); }
+
+    .btn span, .btn svg { position: relative; z-index: 1; }
+
+    .btn svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.3s;
+    }
+
+    .btn:hover svg { transform: translateX(4px); }
+
+    /* ─── Toast ─── */
+    .toast {
+      display: none;
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.8rem 1.2rem;
+      animation: fadeIn 0.3s ease both;
+    }
+
+    .toast.success {
+      color: #3d6b3d;
+      background: #f0f7f0;
+      border: 1px solid #cce0cc;
+    }
+
+    .toast.error {
+      color: #7a2020;
+      background: #fdf3f3;
+      border: 1px solid #e8cccc;
+    }
+
+    /* ─── Footer note ─── */
+    .footer-note {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #b8b0a6;
+      animation: fadeIn 1s 0.8s ease both;
+      opacity: 0;
+    }
+
+    .footer-note em {
+      font-style: normal;
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header class="header">
+      <div class="monogram"><span>Z</span></div>
+      <div class="brand-line">
+        <span class="rule-short"></span>
+        <span class="brand-name">Zentro Retail</span>
+        <span class="rule-short"></span>
+      </div>
+      <h1>Share Your<br><em>Experience</em></h1>
+      <p class="subtitle">Every word shapes our standard of excellence</p>
+    </header>
+
+    <div class="ornamental-rule">
+      <span class="diamond"></span>
+    </div>
+
+    <div class="card">
+      <span class="corner-br"></span>
+      <span class="corner-bl"></span>
+
+      <form id="surveyForm">
+
+        <div class="row">
+          <div class="form-group">
+            <label class="field-label">Full Name <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="text" name="name" placeholder="Your name" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="field-label">Email Address</label>
+            <div class="input-wrap">
+              <input type="email" name="email" placeholder="you@email.com" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-divider"><span>Rating</span></div>
+
+        <div class="form-group">
+          <label class="field-label">Overall Impression <span class="req">*</span></label>
+          <div class="stars-group" id="starsGroup">
+            <input type="radio" name="rating" id="s1" value="1"/>
+            <label for="s1" data-val="1">★</label>
+            <input type="radio" name="rating" id="s2" value="2"/>
+            <label for="s2" data-val="2">★</label>
+            <input type="radio" name="rating" id="s3" value="3"/>
+            <label for="s3" data-val="3">★</label>
+            <input type="radio" name="rating" id="s4" value="4"/>
+            <label for="s4" data-val="4">★</label>
+            <input type="radio" name="rating" id="s5" value="5"/>
+            <label for="s5" data-val="5">★</label>
+          </div>
+        </div>
+
+        <div class="form-divider"><span>Category</span></div>
+
+        <div class="form-group">
+          <label class="field-label">Area of Feedback</label>
+          <div class="pills">
+            <input type="radio" name="category" id="c1" value="Product Quality"/>
+            <label for="c1"><span>Product Quality</span></label>
+            <input type="radio" name="category" id="c2" value="Customer Service"/>
+            <label for="c2"><span>Customer Service</span></label>
+            <input type="radio" name="category" id="c3" value="Delivery"/>
+            <label for="c3"><span>Delivery</span></label>
+            <input type="radio" name="category" id="c4" value="Website"/>
+            <label for="c4"><span>Website</span></label>
+            <input type="radio" name="category" id="c5" value="Pricing"/>
+            <label for="c5"><span>Pricing</span></label>
+          </div>
+        </div>
+
+        <div class="form-divider"><span>Message</span></div>
+
+        <div class="form-group">
+          <label class="field-label">Your Feedback <span class="req">*</span></label>
+          <div class="input-wrap">
+            <textarea name="feedback" placeholder="Tell us about your experience in detail…" required></textarea>
+          </div>
+        </div>
+
+        <div class="submit-wrap">
+          <button type="submit" class="btn">
+            <span>Submit Feedback</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 8h10M9 4l4 4-4 4"/>
+            </svg>
+          </button>
+          <div id="toast" class="toast"></div>
+        </div>
+
+      </form>
+    </div>
+
+    <p class="footer-note">Zentro Retail &ensp;·&ensp; <em>Confidential &amp; Secure</em></p>
+
+  </div>
+
+  <script>
+    // ─── Star rating: left-aligned fill ───
+    const starsGroup = document.getElementById('starsGroup');
+    const starLabels = Array.from(starsGroup.querySelectorAll('label'));
+
+    function updateStars(val) {
+      starLabels.forEach(l => {
+        l.classList.toggle('lit', parseInt(l.dataset.val) <= val);
+      });
+    }
+
+    starLabels.forEach(label => {
+      label.addEventListener('mouseenter', () => updateStars(parseInt(label.dataset.val)));
+      label.addEventListener('mouseleave', () => {
+        const checked = starsGroup.querySelector('input:checked');
+        updateStars(checked ? parseInt(checked.value) : 0);
+      });
+      label.addEventListener('click', () => updateStars(parseInt(label.dataset.val)));
+    });
+
+    // ─── Form submit ───
+    document.getElementById('surveyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const toast = document.getElementById('toast');
+      const btn = form.querySelector('button');
+      const data = new URLSearchParams(new FormData(form));
+
+      btn.disabled = true;
+      btn.querySelector('span').textContent = 'Sending…';
+
+      try {
+        const res = await fetch('/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: data
+        });
+        const json = await res.json();
+
+        toast.className = 'toast ' + (json.success ? 'success' : 'error');
+        toast.textContent = json.message;
+        toast.style.display = 'block';
+
+        if (json.success) {
+          form.reset();
+          updateStars(0);
+          setTimeout(() => { toast.style.display = 'none'; }, 5000);
+        }
+      } catch {
+        toast.className = 'toast error';
+        toast.textContent = 'Something went wrong. Please try again.';
+        toast.style.display = 'block';
+      }
+
+      btn.disabled = false;
+      btn.querySelector('span').textContent = 'Submit Feedback';
+    });
+  </script>
+</body>
+</html>
